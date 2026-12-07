@@ -1,0 +1,344 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/img/Title.png" id="2_title"]
+[ext_resource type="FontFile" path="res://assets/font/eraser.ttf" id="3_font"]
+[ext_resource type="PackedScene" path="res://components/login_panel.tscn" id="4_login"]
+[ext_resource type="Texture2D" path="res://assets/img/live.png" id="5_live"]
+[ext_resource type="Texture2D" path="res://assets/img/mechaheart-1.png" id="6_robot"]
+[ext_resource type="Texture2D" path="res://assets/img/won.png" id="7_won"]
+[ext_resource type="AudioStream" path="res://assets/sounds/won.wav" id="8_won"]
+[ext_resource type="AudioStream" path="res://assets/sounds/wrong.wav" id="9_wrong"]
+[ext_resource type="AudioStream" path="res://assets/sounds/attack1.wav" id="10_attack"]
+[ext_resource type="AudioStream" path="res://assets/sounds/no.wav" id="11_yum"]
+[ext_resource type="AudioStream" path="res://assets/sounds/breezing_by.mp3" id="12_music"]
+[ext_resource type="Texture2D" path="res://assets/img/cookie.png" id="13_cookie"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Board" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17, 0.3, 0.24, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Title" type="HBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Logo" type="TextureRect" parent="Margin/Title"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+texture = ExtResource("2_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Menu" type="VBoxContainer" parent="Margin/Title"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="NewGame" type="Label" parent="Margin/Title/Menu"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 36
+text = "New game"
+
+[node name="Difficulty" type="HBoxContainer" parent="Margin/Title/Menu"]
+layout_mode = 2
+
+[node name="Easy" type="Button" parent="Margin/Title/Menu/Difficulty"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 56)
+layout_mode = 2
+tooltip_text = "Numbers up to 10"
+text = "Easy"
+
+[node name="Medium" type="Button" parent="Margin/Title/Menu/Difficulty"]
+custom_minimum_size = Vector2(120, 56)
+layout_mode = 2
+tooltip_text = "Numbers up to 50"
+text = "Medium"
+
+[node name="Hard" type="Button" parent="Margin/Title/Menu/Difficulty"]
+custom_minimum_size = Vector2(120, 56)
+layout_mode = 2
+tooltip_text = "Numbers up to 100"
+text = "Hard"
+
+[node name="Continue" type="Button" parent="Margin/Title/Menu"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+tooltip_text = "Carry on from your saved game"
+text = "Continue"
+
+[node name="HighScores" type="Button" parent="Margin/Title/Menu"]
+layout_mode = 2
+text = "High scores"
+
+[node name="LoginPanel" parent="Margin/Title/Menu" instance=ExtResource("4_login")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Quit" type="Button" parent="Margin/Title/Menu"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Quit"
+
+[node name="Game" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Bar" type="HBoxContainer" parent="Margin/Game"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Rule" type="Label" parent="Margin/Game/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 44
+text = "Find even numbers"
+
+[node name="Level" type="Label" parent="Margin/Game/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Level 1"
+
+[node name="Lives" type="HBoxContainer" parent="Margin/Game/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "A cookie that doesn't fit the rule costs a life"
+
+[node name="Life1" type="TextureRect" parent="Margin/Game/Bar/Lives"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_live")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Life2" type="TextureRect" parent="Margin/Game/Bar/Lives"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_live")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Life3" type="TextureRect" parent="Margin/Game/Bar/Lives"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_live")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CookieIcon" type="TextureRect" parent="Margin/Game/Bar"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("13_cookie")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Score" type="Label" parent="Margin/Game/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0"
+
+[node name="Play" type="HBoxContainer" parent="Margin/Game"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Margin/Game/Play"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+columns = 8
+
+[node name="Side" type="VBoxContainer" parent="Margin/Game/Play"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="Left" type="Label" parent="Margin/Game/Play/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "5 to find"
+
+[node name="Robot" type="TextureRect" parent="Margin/Game/Play/Side"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+tooltip_text = "Mechaheart eats the right cookies it reaches first"
+texture = ExtResource("6_robot")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Taken" type="Label" parent="Margin/Game/Play/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Margin/Game/Play/Side"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Click a cookie, or move with the arrows / d-pad and press Enter / A."
+autowrap_mode = 3
+
+[node name="Leave" type="Button" parent="Margin/Game/Play/Side"]
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Back to the menu; your last finished level is saved"
+text = "Menu"
+
+[node name="End" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="EndImage" type="TextureRect" parent="Margin/End"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+texture = ExtResource("7_won")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EndText" type="Label" parent="Margin/End"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 40
+text = "Level done!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EndButtons" type="HBoxContainer" parent="Margin/End"]
+layout_mode = 2
+alignment = 1
+
+[node name="Next" type="Button" parent="Margin/End/EndButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+text = "Next level"
+
+[node name="ToMenu" type="Button" parent="Margin/End/EndButtons"]
+custom_minimum_size = Vector2(120, 56)
+layout_mode = 2
+text = "Menu"
+
+[node name="Scores" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ScoresBar" type="HBoxContainer" parent="Margin/Scores"]
+layout_mode = 2
+
+[node name="ScoresTitle" type="Label" parent="Margin/Scores/ScoresBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 44
+text = "High scores"
+
+[node name="ScoreMode" type="OptionButton" parent="Margin/Scores/ScoresBar"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+
+[node name="ScoresBack" type="Button" parent="Margin/Scores/ScoresBar"]
+layout_mode = 2
+text = "Back"
+
+[node name="ScoreList" type="VBoxContainer" parent="Margin/Scores"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScoresNote" type="Label" parent="Margin/Scores"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RobotComes" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="RobotEats" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 3.0
+one_shot = true
+
+[node name="Yum" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("11_yum")
+
+[node name="Wrong" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("9_wrong")
+
+[node name="Attack" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("10_attack")
+
+[node name="Won" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("8_won")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("12_music")
+volume_db = -14.0
+
+[connection signal="pressed" from="Margin/Title/Menu/Difficulty/Easy" to="." method="new_game" binds= ["easy"]]
+[connection signal="pressed" from="Margin/Title/Menu/Difficulty/Medium" to="." method="new_game" binds= ["medium"]]
+[connection signal="pressed" from="Margin/Title/Menu/Difficulty/Hard" to="." method="new_game" binds= ["hard"]]
+[connection signal="pressed" from="Margin/Title/Menu/Continue" to="." method="continue_game"]
+[connection signal="pressed" from="Margin/Title/Menu/HighScores" to="." method="open_scores"]
+[connection signal="changed" from="Margin/Title/Menu/LoginPanel" to="." method="_on_login_changed"]
+[connection signal="pressed" from="Margin/Title/Menu/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Margin/Game/Play/Side/Leave" to="." method="show_screen" binds= ["Title"]]
+[connection signal="pressed" from="Margin/End/EndButtons/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Margin/End/EndButtons/ToMenu" to="." method="show_screen" binds= ["Title"]]
+[connection signal="item_selected" from="Margin/Scores/ScoresBar/ScoreMode" to="." method="_on_score_mode_item_selected"]
+[connection signal="pressed" from="Margin/Scores/ScoresBar/ScoresBack" to="." method="show_screen" binds= ["Title"]]
+[connection signal="timeout" from="RobotComes" to="." method="_on_robot_comes_timeout"]
+[connection signal="timeout" from="RobotEats" to="." method="_on_robot_eats_timeout"]
