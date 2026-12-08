@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://components/number_tile.gd" id="1_tile"]
+[ext_resource type="Texture2D" path="res://assets/img/cookie.png" id="2_cookie"]
+[ext_resource type="Texture2D" path="res://assets/img/mechaheart-1.png" id="3_robot"]
+[ext_resource type="FontFile" path="res://assets/font/eraser.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxFlat" id="cursor"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.2, 0.5, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="NumberTile" type="Control"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 3
+script = ExtResource("1_tile")
+
+[node name="Cookie" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_cookie")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.25, 0.1, 0.2, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 34
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Robot" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_robot")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cursor" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cursor")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

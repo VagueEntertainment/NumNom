@@ -1,18 +1,37 @@
 # NumNom
-Math game for small to medium sized Children. Made during the App A Week Challenge.
 
-# Build Instructions
+A maths game for small to medium-sized children, first made during the App A Week Challenge. Eat the number cookies
+that fit the rule ("Find even numbers", "Count by 3", "7 + 5", "9 - 4"); a cookie that doesn't fit costs one of
+three lives. From level 4, Mechaheart the robot comes for the right cookies too: get them before it does.
 
-Due to the nature of this project your milage will vary when it comes to building the application. However, this should get you most of the way.
+This is the Godot 4.6 version, built on the [Thicket SDK](https://github.com/RhemaGames/thicket_sdk)
+(`addons/thicket_sdk`, a submodule). The older Qt version (Android) is in [`legacy-qt/`](legacy-qt/) for reference.
 
-1. Install Qt from your repositories (if you are on a mondern Linux Distro) or download the software from  [https://www.qt.io/developers/](url)
-2. If you want to build the Android version Download and install the Android SDK and NDK
-3. Make sure you have the SDK enviroment setup to compile for version 4.0.1 of android (this is for maxium compatablity)
-4. If you have Num-Nom installed on your phone you will need to uninstall it as you do not have the Key needed to sign the application, and the build will fail at install with out it if a signed version is 
-available. 
+## Playing
 
-Hits: Your systems Java implementation should work, but I have found that if it gives you trouble Androids SDK has a version that will work. 9/10 of your build issues will be because of Java so Check to make sure it is functioning properly before continuing.
+Pick **Easy** (numbers up to 10), **Medium** (50) or **Hard** (100). Click or tap a cookie, or move with the arrows or
+d-pad and press Enter or A. Later levels and harder games are worth more points.
 
-# Install
+## Thicket features
 
-If you install from source to your phone the IDE will do the install for you. If you want a signed version you can install it from the store.
+| Feature | Where |
+|---|---|
+| Log in and sign up | `components/login_panel.gd` |
+| High scores, one list per difficulty | `main.gd` (`submit_score` at game over, `request_scores`) |
+| Saved progress: level, lives and score after every level, per account | `game/progress.gd`, `main.gd` (Continue) |
+
+The game is saved on this device, under the logged-in account (or as the guest), so a player carries on where they
+stopped. A game over clears it.
+
+`tools/make_config.gd` writes the game's identity and store text into `thicket_config.dat`:
+
+    godot --headless --path . -s tools/make_config.gd
+
+## Tests
+
+    GODOT=/path/to/godot tests/run.sh       # headless checks
+    GODOT=/path/to/godot tests/screens.sh   # the screens as PNGs
+
+## Credits
+
+Vague Entertainment. Music: "Breezing By". Font: Eraser.
